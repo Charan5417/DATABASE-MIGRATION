@@ -1,0 +1,25 @@
+MIGRATION SCRIPTS
+
+mysqldump -u root -p --no-data --compatible=postgresql mydb > schema_mysql.sql
+
+-- Example MySQL to PostgreSQL adjusted schema
+CREATE TABLE customers (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(150) UNIQUE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE orders (
+    id SERIAL PRIMARY KEY,
+    customer_id INT REFERENCES customers(id),
+    order_total NUMERIC(10, 2),
+    order_date DATE
+);
+
+Data Migration Summary Report
+Project Name: Customer Orders DB Migration
+Migration Type: MySQL → PostgreSQL
+Date: August 4, 2025
+Prepared By: [Your Name or Team Name]
+Target Environment: PostgreSQL 15
